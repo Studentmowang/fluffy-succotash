@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>豆神~破局悟道者</title>
+<meta name="description" content="我能看透你的心！">
+<meta property="og:title" content="豆神~破局悟道者">
+<meta property="og:description" content="我能看透你的心！">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://t1.chatglm.cn/file/6a09739a2eb7153fdca7315a.png?expired_at=1779436428&sign=3d5fb398e4b018423349068811c25ac2&ext=png">
+<meta name="theme-color" content="#1a1a2e">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{colors:{mystic:'#1a1a2e',gold:'#e6b325',ige:'#2c2c2c',neon:'#00ffcc'},fontFamily:{display:['Noto Serif SC','serif']}}}}</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&family=Noto+Serif+SC:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+*{box-sizing:border-box}
+html,body{width:100%;max-width:100vw;overflow-x:hidden;margin:0;padding:0}
+body{font-family:'Noto Sans SC',sans-serif;background:#050510;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}
+.bg-image{position:fixed;top:0;left:0;width:100%;height:100%;background:radial-gradient(ellipse at top,rgba(30,10,50,0.8),rgba(5,5,16,0.95)),url('https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?w=1920&q=80');background-size:cover;background-position:center;background-attachment:fixed;z-index:-2;filter:brightness(0.5) saturate(0.8);}
+.bg-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.4);z-index:-1}
+.font-display{font-family:'Noto Serif SC',serif}
+.stars{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.star{position:absolute;background:white;border-radius:50%;animation:twinkle var(--duration) ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:0.15}50%{opacity:0.9}}
+.magic-card{background:linear-gradient(145deg,rgba(255,255,255,0.08),rgba(255,255,255,0.01));backdrop-filter:blur(16px);border:1px solid rgba(230,179,37,0.25);box-shadow:0 0 40px rgba(230,179,37,0.08),inset 0 0 20px rgba(255,255,255,0.01)}
+.btn-aoligei{background:linear-gradient(135deg,#8B0000,#DAA520);box-shadow:0 4px 25px rgba(218,165,32,0.4);transition:all 0.3s}
+.btn-aoligei:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(218,165,32,0.5)}
+.btn-aoligei:active{transform:scale(0.95)}
+.btn-ige{background:linear-gradient(135deg,#2d1b4e,#0a0a1a);box-shadow:0 4px 20px rgba(0,0,0,0.6);border:1px solid rgba(230,179,37,0.15);transition:all 0.3s}
+.btn-ige:hover{transform:translateY(-2px);box-shadow:0 6px 25px rgba(138,43,226,0.3)}
+.btn-ige:active{transform:scale(0.95)}
+.ritual-text{opacity:0;transform:translateY(20px);transition:all 1s ease}
+.ritual-text.show{opacity:1;transform:translateY(0)}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.pulse-anim{animation:pulse 2s infinite}
+.surname-cell{opacity:0;transform:rotateX(90deg) scale(0.7);transition:all 0.5s cubic-bezier(0.34,1.56,0.64,1)}
+.surname-cell.revealed{opacity:1;transform:rotateX(0deg) scale(1)}
+.cell-glow{background:rgba(255,255,255,0.06);border:1px solid rgba(230,179,37,0.2);box-shadow:0 0 8px rgba(230,179,37,0.1);cursor:pointer;transition:all 0.3s}
+.cell-glow:hover{background:rgba(230,179,37,0.2);box-shadow:0 0 20px rgba(230,179,37,0.5),inset 0 0 8px rgba(230,179,37,0.15);transform:scale(1.12) rotate(2deg);border-color:#e6b325;z-index:10}
+.btn-back-new{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);transition:all 0.3s}
+.btn-back-new:hover{background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.3);transform:translateX(-3px)}
+.input-fade{opacity:0;transform:translateY(10px);transition:all 0.5s ease}
+.input-fade.show{opacity:1;transform:translateY(0)}
+#card-key-input:focus{border-color:#e6b325;box-shadow:0 0 15px rgba(230,179,37,0.3);outline:none}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.float-anim{animation:float 3s ease-in-out infinite}
+.glow-text{text-shadow:0 0 20px rgba(230,179,37,0.5),0 0 40px rgba(230,179,37,0.3)}
+@keyframes shimmer{0%{background-position:-200% center}100%{background-position:200% center}}
+.shimmer{background:linear-gradient(90deg,rgba(230,179,37,0.2),rgba(230,179,37,0.6),rgba(230,179,37,0.2));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 3s linear infinite}
+
+/* 右下角联系作者 */
+.contact-btn{position:fixed;bottom:30px;right:30px;z-index:100;background:linear-gradient(135deg,#8B0000,#DAA520);border-radius:50px;padding:14px 20px;display:flex;align-items:center;gap:8px;box-shadow:0 4px 20px rgba(218,165,32,0.4);cursor:pointer;transition:all 0.3s;color:white;font-weight:bold;font-size:14px}
+.contact-btn:hover{transform:translateY(-2px);box-shadow:0 6px 25px rgba(218,165,32,0.6)}
+.contact-btn:active{transform:scale(0.95)}
+.contact-btn i{font-size:16px}
+
+/* 左下角音乐按钮 */
+.music-btn{position:fixed;bottom:30px;left:30px;z-index:100;background:rgba(0,0,0,0.6);backdrop-filter:blur(10px);border:1px solid rgba(230,179,37,0.3);border-radius:50%;width:48px;height:48px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.3s;color:rgba(230,179,37,0.8);font-size:20px}
+.music-btn:hover{background:rgba(230,179,37,0.2);border-color:#e6b325;color:#e6b325}
+.music-btn.paused{color:rgba(255,255,255,0.4);border-color:rgba(255,255,255,0.15)}
+
+.modal-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);backdrop-filter:blur(10px);z-index:200;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:all 0.3s}
+.modal-overlay.show{opacity:1;pointer-events:auto}
+.modal-box{background:linear-gradient(145deg,rgba(230,179,37,0.1),rgba(5,5,16,0.95));border:2px solid rgba(230,179,37,0.4);border-radius:24px;padding:30px;max-width:90vw;width:360px;text-align:center;transform:scale(0.9);transition:all 0.3s}
+.modal-overlay.show .modal-box{transform:scale(1)}
+.modal-title{font-family:'Noto Serif SC',serif;font-size:20px;font-weight:bold;color:#e6b325;margin-bottom:12px}
+.modal-desc{color:rgba(255,255,255,0.7);font-size:14px;margin-bottom:20px;line-height:1.6}
+.modal-highlight{color:#e6b325;font-weight:bold;font-size:15px;margin-bottom:20px;padding:12px;background:rgba(230,179,37,0.08);border-radius:8px;border:1px dashed rgba(230,179,37,0.4);text-align:left;line-height:2}
+.close-modal-btn{background:rgba(255,255,255,0.1);color:white;border:1px solid rgba(255,255,255,0.15);padding:10px 20px;border-radius:10px;cursor:pointer;width:100%;transition:all 0.3s;margin-top:8px}
+.close-modal-btn:hover{background:rgba(255,255,255,0.2)}
+
+.copy-text{display:inline-block;color:white;cursor:pointer;border-bottom:1px dashed rgba(255,255,255,0.4);transition:all 0.2s;padding:2px 6px;border-radius:4px;margin:0 2px}
+.copy-text:hover{background:rgba(230,179,37,0.2);border-bottom-color:#e6b325}
+.copy-text.copied{background:rgba(34,197,94,0.3);border-bottom-color:#22c55e;color:#22c55e}
+
+.warm-tip{background:rgba(230,179,37,0.08);border:1px solid rgba(230,179,37,0.25);border-radius:12px;padding:10px 20px;margin:0 auto 16px;max-width:420px;text-align:center;color:rgba(230,179,37,0.9);font-size:13px;line-height:1.6}
+.warm-tip i{margin-right:6px}
+.footer-contact{text-align:center;color:rgba(255,255,255,0.5);font-size:14px;padding:20px 0;border-top:1px solid rgba(255,255,255,0.05)}
+.footer-contact span{margin:0 12px}
+.footer-contact i{margin-right:4px}
+.anti-theft-warning{text-align:center;color:rgba(230,179,37,0.5);font-size:13px;padding-bottom:10px;text-shadow:0 0 10px rgba(230,179,37,0.3)}
+.progress-dot{width:14px;height:14px;border-radius:50%;transition:all 0.4s cubic-bezier(0.34,1.56,0.64,1);position:relative}
+.progress-dot.empty{background:rgba(255,255,255,0.15);border:2px solid rgba(255,255,255,0.1)}
+.progress-dot.current{background:rgba(230,179,37,0.9);border:2px solid #e6b325;box-shadow:0 0 15px rgba(230,179,37,0.5),0 0 30px rgba(230,179,37,0.3);transform:scale(1.3)}
+.progress-dot.done{background:rgba(34,197,94,0.9);border:2px solid #22c55e;box-shadow:0 0 12px rgba(34,197,94,0.4)}
+.progress-dot.done::after{content:'✓';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:white;font-size:9px;font-weight:bold}
+@keyframes mystic-glow{0%,100%{text-shadow:0 0 10px rgba(230,179,37,0.3)}50%{text-shadow:0 0 20px rgba(230,179,37,0.6),0 0 40px rgba(138,43,226,0.3)}}
+.mystic-glow{animation:mystic-glow 3s ease-in-out infinite}
+@keyframes nebula{0%,100%{opacity:0.3;filter:hue-rotate(0deg)}50%{opacity:0.6;filter:hue-rotate(30deg)}}
+.nebula-bg{position:fixed;top:0;left:0;width:100%;height:100%;background:radial-gradient(circle at 30% 50%,rgba(75,0,130,0.15),transparent 50%),radial-gradient(circle at 70% 30%,rgba(0,0,80,0.1),transparent 40%);animation:nebula 8s ease-in-out infinite;z-index:-1;pointer-events:none}
+
+.copy-key-btn{background:rgba(230,179,37,0.15);border:1px solid rgba(230,179,37,0.3);color:#e6b325;padding:4px 12px;border-radius:8px;cursor:pointer;font-size:13px;transition:all 0.2s;white-space:nowrap}
+.copy-key-btn:hover{background:rgba(230,179,37,0.3);}
+
+.admin-panel{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.9);z-index:300;display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:20px}
+.admin-panel.show{display:flex}
+.admin-input{background:rgba(255,255,255,0.1);border:1px solid rgba(230,179,37,0.4);color:white;padding:10px 16px;border-radius:10px;width:80%;max-width:300px;text-align:center;font-size:16px}
+.admin-btn{background:linear-gradient(135deg,#8B0000,#DAA520);border:none;color:white;padding:12px 24px;border-radius:12px;cursor:pointer;font-weight:bold;font-size:14px;width:80%;max-width:300px}
+.admin-output{background:rgba(0,0,0,0.5);border:1px dashed rgba(230,179,37,0.6);color:#e6b325;padding:16px;border-radius:12px;width:80%;max-width:300px;text-align:center;font-size:18px;font-weight:bold;word-break:break-all;cursor:pointer;transition:all 0.3s}
+.admin-output:hover{background:rgba(230,179,37,0.15)}
+.admin-close{position:absolute;top:20px;right:20px;color:white;font-size:24px;cursor:pointer;background:rgba(255,255,255,0.1);width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,0.2)}
+</style>
+</head>
+<body class="min-h-screen text-white">
+<div class="bg-image"></div>
+<div class="nebula-bg"></div>
+<div class="bg-overlay"></div>
+<div class="stars" id="stars-container"></div>
+
+<!-- 背景音乐 -->
+<audio id="bgm" loop preload="auto" style="display:none;">
+    <source src="https://img.remit.ee/api/file/BQACAgUAAyEGAASHRsPbAAEUc2JqEn7bgiN2SL8Ka-V33dnbm3PvAgACRyMAAj_wmVRSJvjwagybKzsE.mp4" type="audio/mp4">
+</audio>
+
+<!-- 联系作者弹窗 -->
+<div class="modal-overlay" id="key-modal">
+    <div class="modal-box">
+        <div class="modal-title">📬 联系作者</div>
+        <div class="modal-desc">点击下方信息即可一键复制<br>开通月卡 · 制作同款 · 商务合作</div>
+        <div class="modal-highlight">
+            <div>👤 微信：<span class="copy-text" onclick="copyText('2068317810', this)">2068317810 <i class="fas fa-copy" style="font-size:11px;margin-left:4px;"></i></span></div>
+            <div>📢 公众号：<span class="copy-text" onclick="copyText('憨憨军', this)">憨憨军 <i class="fas fa-copy" style="font-size:11px;margin-left:4px;"></i></span></div>
+            <div>💬 钉钉群号：<span class="copy-text" onclick="copyText('181295007656', this)">181295007656 <i class="fas fa-copy" style="font-size:11px;margin-left:4px;"></i></span></div>
+        </div>
+        <button class="close-modal-btn" onclick="closeModal()">我知道了</button>
+    </div>
+</div>
+
+<!-- 管理员面板（双击标题弹出） -->
+<div class="admin-panel" id="admin-panel">
+    <div class="admin-close" onclick="closeAdmin()">&times;</div>
+    <h3 style="color:#e6b325;font-family:'Noto Serif SC',serif;margin-bottom:8px;">🔐 月卡生成面板</h3>
+    <p style="color:rgba(255,255,255,0.5);font-size:12px;margin-bottom:8px;">万能卡密（点击复制）：<span style="color:#e6b325;cursor:pointer" onclick="copyText('破局悟道者666', this)">破局悟道者666 <i class="fas fa-copy" style="font-size:10px;"></i></span></p>
+    <input type="password" class="admin-input" id="admin-pwd" placeholder="输入管理员密码">
+    <button class="admin-btn" onclick="genCardKey()">生成月卡卡密</button>
+    <div class="admin-output" id="admin-output" style="display:none" onclick="copyGeneratedKey()"></div>
+    <p style="color:rgba(255,255,255,0.4);font-size:11px;margin-top:4px;">生成后点击卡密即可复制</p>
+</div>
+
+<!-- 音乐播放按钮 (左下角) -->
+<div class="music-btn" id="music-btn" onclick="toggleMusic()" title="播放/暂停音乐">
+    <i class="fas fa-music"></i>
+</div>
+
+<!-- 联系作者按钮 (右下角) -->
+<div class="contact-btn" onclick="openModal()">
+    <i class="fas fa-user-astronaut"></i> 联系作者
+</div>
+
+<div class="relative z-10 min-h-screen flex flex-col">
+    <header class="p-6 text-center">
+        <h1 class="font-display text-3xl font-bold text-gold mb-2 glow-text float-anim" id="main-title" ondblclick="showAdmin()">豆神~破局悟道者</h1>
+        <p class="text-white/50 text-sm">读心术 · 破局版</p>
+    </header>
+
+    <div class="warm-tip">
+        <i class="fas fa-exclamation-circle"></i>温馨提示：姓氏里有就选有，没有就选没有，胡乱选择结果不准
+    </div>
+
+    <main class="flex-1 flex items-center justify-center p-4">
+        <div class="w-full max-w-md">
+            <div id="intro-screen" class="text-center">
+                <div class="magic-card rounded-3xl p-8 md:p-12 mb-8">
+                    <div class="w-24 h-24 mx-auto mb-6 rounded-full bg-gradient-to-br from-gold/20 to-purple-900/30 flex items-center justify-center float-anim">
+                        <i class="fas fa-yin-yang text-4xl text-gold"></i>
+                    </div>
+                    <h2 class="font-display text-2xl font-bold mb-4 shimmer mystic-glow">在心里默念你的姓氏</h2>
+                    <p class="text-white/60 mb-8 leading-relaxed">我将通过量子观测，感应你心中的名字。</p>
+                    <button onclick="startGame()" class="btn-aoligei px-10 py-4 rounded-2xl text-white font-bold text-lg"><i class="fas fa-eye mr-2"></i>开始感应</button>
+                </div>
+            </div>
+
+            <div id="game-screen" class="hidden">
+                <div id="phase-indicator" class="text-center text-gold text-sm mb-3 h-6 font-display"></div>
+                <div class="flex justify-center gap-4 mb-6" id="progress-dots"></div>
+                <div class="magic-card rounded-3xl p-6">
+                    <div class="flex items-center justify-center mb-5">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-gold/20 to-purple-800/20 flex items-center justify-center border border-gold/30"><i class="fas fa-atom text-gold text-lg"></i></div>
+                            <div>
+                                <div class="text-white/50 text-xs">当前量子态</div>
+                                <div id="card-name-display" class="font-display font-bold text-xl text-gold">叠加态</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="game-content" class="mb-6"></div>
+                    <div class="mb-3 text-center">
+                        <button id="back-btn" onclick="goBack()" class="btn-back-new px-4 py-1 rounded-lg text-xs text-white/50 hover:text-white transition-all opacity-0 pointer-events-none"><i class="fas fa-undo mr-1"></i>看错了？返回上一步</button>
+                    </div>
+                    <div class="flex flex-col gap-3">
+                        <button onclick="answer(true)" class="btn-aoligei w-full py-4 rounded-2xl font-bold text-white text-lg flex items-center justify-center gap-2"><i class="fas fa-fire"></i> 有！</button>
+                        <button onclick="answer(false)" class="btn-ige w-full py-4 rounded-2xl font-bold text-white text-lg flex items-center justify-center gap-2"><i class="fas fa-ban"></i> 没有</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="result-screen" class="hidden text-center">
+                <div class="magic-card rounded-3xl p-8">
+                    <div id="ritual-container" class="mb-6 space-y-4">
+                        <p id="r-text-1" class="ritual-text text-white/70 text-lg">闭上眼睛，默念那个姓氏……</p>
+                        <p id="r-text-2" class="ritual-text text-white/70 text-lg">感受量子态的共鸣……</p>
+                        <p id="r-text-3" class="ritual-text text-gold text-lg shimmer">波函数已锁定你的念头。</p>
+                        <p id="r-text-4" class="ritual-text text-white/70 text-lg">有没有感觉后颈微微发热？</p>
+                        <p id="r-text-5" class="ritual-text text-white/70 text-lg">那是量子隧穿正在交汇……</p>
+                        <p id="r-text-6" class="ritual-text text-gold text-xl font-bold pulse-anim glow-text">我感应到了……</p>
+                    </div>
+
+                    <div id="key-input-area" class="input-fade hidden">
+                        <div class="bg-white/8 rounded-xl p-4 mb-4">
+                            <p class="text-white/70 text-sm mb-3">🔮 今日动态口令（点击复制）</p>
+                            <div class="flex items-center gap-2 mb-3 bg-black/30 rounded-lg p-2">
+                                <code id="display-key" class="text-gold font-bold text-lg flex-1 text-center"></code>
+                                <button class="copy-key-btn" onclick="copyAndFillKey()"><i class="fas fa-copy mr-1"></i>复制</button>
+                            </div>
+                            <input type="text" id="card-key-input" placeholder="或手动输入口令..." class="w-full px-4 py-3 bg-black/30 border border-white/15 rounded-lg text-center text-white placeholder-white/50 focus:outline-none focus:border-gold text-sm">
+                            <button onclick="unlock()" class="btn-aoligei w-full py-2 rounded-lg text-white font-bold mt-2 text-sm">确认解密</button>
+                            <p id="error-msg" class="text-red-400 text-xs mt-2 hidden"></p>
+                        </div>
+                    </div>
+
+                    <div id="final-answer" class="hidden">
+                        <p class="text-white/70 mb-2">你的姓氏是</p>
+                        <div id="result-value" class="font-display text-8xl font-bold text-gold mb-6 glow-text">赵</div>
+                        <div id="extra-text" class="text-white/50 text-sm mt-2"></div>
+                        <p class="text-white/30 text-xs mt-4">—— 解码技术由豆神破局悟道者提供</p>
+                        <button onclick="restart()" class="mt-6 px-6 py-2 bg-white/10 rounded-xl text-sm hover:bg-white/20 transition-all">再试一次</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="footer-contact">
+        <span><i class="fab fa-weixin"></i> 微信：2068317810</span>
+        <span><i class="fas fa-rss"></i> 公众号：憨憨军</span>
+        <span><i class="fas fa-cog"></i> 制作同款 联系作者</span>
+    </div>
+    <div class="anti-theft-warning">
+        <i class="fas fa-shield-alt"></i> 源码已加密保护，禁止破解盗用，谢绝抄袭
+    </div>
+</div>
+
+<script>
+// ========== 通用复制函数 ==========
+function copyText(text, element) {
+    navigator.clipboard.writeText(text).then(() => {
+        if (element) {
+            element.classList.add("copied");
+            const orig = element.innerHTML;
+            element.innerHTML = text + ' <i class="fas fa-check" style="font-size:11px;margin-left:4px;"></i>';
+            setTimeout(() => { element.classList.remove("copied"); element.innerHTML = orig; }, 2000);
+        }
+    }).catch(() => {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        if (element) {
+            element.classList.add("copied");
+            const orig = element.innerHTML;
+            element.innerHTML = text + ' <i class="fas fa-check" style="font-size:11px;margin-left:4px;"></i>';
+            setTimeout(() => { element.classList.remove("copied"); element.innerHTML = orig; }, 2000);
+        }
+    });
+}
+
+// ========== 音乐控制 ==========
+let musicPlaying = false;
+function initMusic() {
+    const bgm = document.getElementById('bgm');
+    if (!bgm) return;
+    bgm.volume = 0.65;
+    const pp = bgm.play();
+    if (pp !== undefined) {
+        pp.then(() => {
+            musicPlaying = true;
+            updateMusicBtn();
+        }).catch(() => {
+            musicPlaying = false;
+            updateMusicBtn();
+            // 等待用户交互后播放
+            const playFn = () => {
+                bgm.play().then(() => {
+                    musicPlaying = true;
+                    updateMusicBtn();
+                }).catch(() => {});
+                document.removeEventListener('click', playFn);
+                document.removeEventListener('touchstart', playFn);
+            };
+            document.addEventListener('click', playFn);
+            document.addEventListener('touchstart', playFn);
+        });
+    }
+}
+function toggleMusic() {
+    const bgm = document.getElementById('bgm');
+    if (!bgm) return;
+    if (musicPlaying) {
+        bgm.pause();
+        musicPlaying = false;
+    } else {
+        bgm.play().then(() => {
+            musicPlaying = true;
+        }).catch(() => {
+            musicPlaying = false;
+        });
+    }
+    updateMusicBtn();
+}
+function updateMusicBtn() {
+    const btn = document.getElementById('music-btn');
+    if (!btn) return;
+    if (musicPlaying) {
+        btn.classList.remove('paused');
+        btn.innerHTML = '<i class="fas fa-music"></i>';
+    } else {
+        btn.classList.add('paused');
+        btn.innerHTML = '<i class="fas fa-music" style="opacity:0.5"></i>';
+    }
+}
+
+// ========== 身份识别 ==========
+(function() {
+    var qs = window.location.search;
+    if (!qs || qs === '') {
+        try { if (window.parent && window.parent.location && window.parent.location.search) qs = window.parent.location.search; } catch(e) {}
+    }
+    var p = new URLSearchParams(qs);
+    var t = p.get('from');
+    if (t === 'doushenpojuwudaozhe' || t === 'admin') {
+        window.userType = 'admin';
+    } else if (t === 'yueka') {
+        window.userType = 'yueka';
+    } else if (t === 'neibu') {
+        window.userType = 'neibu';
+    } else {
+        window.userType = 'waiwang';
+    }
+    window.tag = window.userType;
+})();
+
+// ========== 万能卡密设备永久标记 ==========
+const MASTER_KEY = "破局悟道者666";
+function getDeviceId() {
+    return btoa(navigator.userAgent + screen.width + 'x' + screen.height + Intl.DateTimeFormat().resolvedOptions().timeZone).substring(0, 40);
+}
+function isMasterUnlocked() {
+    return localStorage.getItem('master_unlocked_' + getDeviceId()) === 'true';
+}
+function setMasterUnlocked() {
+    localStorage.setItem('master_unlocked_' + getDeviceId(), 'true');
+}
+
+// 如果该设备已解锁万能卡密，直接标记为无限模式
+if (isMasterUnlocked()) {
+    window.userType = 'master';
+    window.isUnlimited = true;
+}
+
+// ========== 卡密词库 ==========
+const CARD_WORDS = ["悟尘","勘破","归心","醒世","绝尘","渡己","观妄","释然","脱凡","明心","断惑","溯本","静悟","离尘","知命","破执","沉悟","舍虚","观世","彻醒","遁心","解局","忘扰","悟道","空明","敛尘","溯心","超脱","泯俗","定境"];
+
+// ========== 动态卡密生成 ==========
+function getCurrentYearMonth() {
+    const now = new Date();
+    return now.getFullYear() + String(now.getMonth() + 1).padStart(2, '0');
+}
+function getCurrentMonthWord() {
+    const now = new Date();
+    const idx = (now.getFullYear() * 100 + now.getMonth() + 1) % CARD_WORDS.length;
+    return CARD_WORDS[idx];
+}
+function getHourKey() {
+    const now = new Date();
+    const d = getCurrentYearMonth() + String(now.getDate()).padStart(2, '0');
+    const seed = now.getFullYear() * 1000000 + (now.getMonth()+1) * 10000 + now.getDate() * 100 + now.getHours();
+    const idx = seed % CARD_WORDS.length;
+    return CARD_WORDS[idx] + d;
+}
+function getMonthKey() {
+    return getCurrentMonthWord() + getCurrentYearMonth();
+}
+
+// ========== 次数限制（每小时3次，仅外网） ==========
+const MAX_HOUR_PLAYS = 3;
+function getHourStr() {
+    const d = new Date();
+    return d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate() + '-' + d.getHours();
+}
+function getPlayCount() {
+    if (window.userType !== 'waiwang') return 0;
+    return parseInt(localStorage.getItem('pc_' + getHourStr()) || '0');
+}
+function incrementPlayCount() {
+    if (window.userType !== 'waiwang') return;
+    localStorage.setItem('pc_' + getHourStr(), getPlayCount() + 1);
+}
+function canPlay() {
+    if (window.userType !== 'waiwang') return true;
+    return getPlayCount() < MAX_HOUR_PLAYS;
+}
+
+// ========== 月卡设备绑定 ==========
+function isDeviceBound(cardKey) {
+    const data = JSON.parse(localStorage.getItem('bound_devices') || '{}');
+    if (!data[cardKey]) return false;
+    return data[cardKey].includes(getDeviceId());
+}
+function bindDevice(cardKey) {
+    const data = JSON.parse(localStorage.getItem('bound_devices') || '{}');
+    if (!data[cardKey]) data[cardKey] = [];
+    if (!data[cardKey].includes(getDeviceId())) {
+        data[cardKey].push(getDeviceId());
+        localStorage.setItem('bound_devices', JSON.stringify(data));
+    }
+}
+function getBoundCount(cardKey) {
+    const data = JSON.parse(localStorage.getItem('bound_devices') || '{}');
+    return data[cardKey] ? data[cardKey].length : 0;
+}
+
+// ========== 管理员面板 ==========
+let lastGeneratedKey = '';
+function showAdmin() {
+    document.getElementById('admin-panel').classList.add('show');
+}
+function closeAdmin() {
+    document.getElementById('admin-panel').classList.remove('show');
+    document.getElementById('admin-output').style.display = 'none';
+    document.getElementById('admin-pwd').value = '';
+}
+function genCardKey() {
+    const pwd = document.getElementById('admin-pwd').value;
+    if (pwd !== 'poju2024') {
+        alert('密码错误');
+        return;
+    }
+    const word = getCurrentMonthWord();
+    const ym = getCurrentYearMonth();
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let suffix = '';
+    for (let i = 0; i < 4; i++) {
+        suffix += chars[Math.floor(Math.random() * chars.length)];
+    }
+    lastGeneratedKey = word + '-' + ym + '-' + suffix;
+    const out = document.getElementById('admin-output');
+    out.textContent = lastGeneratedKey;
+    out.style.display = 'block';
+    copyText(lastGeneratedKey, null);
+    out.style.background = 'rgba(34,197,94,0.2)';
+    setTimeout(() => { out.style.background = 'rgba(0,0,0,0.5)'; }, 1500);
+}
+function copyGeneratedKey() {
+    if (lastGeneratedKey) copyText(lastGeneratedKey, null);
+}
+
+// ========== 音效 ==========
+let audioCtx;
+function ensureCtx() { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state === 'suspended') audioCtx.resume(); }
+function playHeartbeat() {
+    ensureCtx(); const n = audioCtx.currentTime;
+    for (let i=0;i<2;i++) {
+        const o=audioCtx.createOscillator(), g=audioCtx.createGain();
+        o.type='sine'; o.frequency.setValueAtTime(55,n+i*0.2); g.gain.setValueAtTime(0.4,n+i*0.2);
+        g.gain.exponentialRampToValueAtTime(0.001,n+i*0.2+0.15); o.connect(g); g.connect(audioCtx.destination);
+        o.start(n+i*0.2); o.stop(n+i*0.2+0.15);
+    }
+}
+function playSuccessHeart() {
+    ensureCtx(); const n = audioCtx.currentTime;
+    for (let i=0;i<3;i++) {
+        const o=audioCtx.createOscillator(), g=audioCtx.createGain();
+        o.type='sine'; o.frequency.setValueAtTime(60,n+i*0.25); g.gain.setValueAtTime(0.5,n+i*0.25);
+        g.gain.exponentialRampToValueAtTime(0.001,n+i*0.25+0.2); o.connect(g); g.connect(audioCtx.destination);
+        o.start(n+i*0.25); o.stop(n+i*0.25+0.2);
+    }
+}
+function playErrorHeart() {
+    ensureCtx(); const o=audioCtx.createOscillator(), g=audioCtx.createGain();
+    o.type='triangle'; o.frequency.setValueAtTime(40,audioCtx.currentTime); g.gain.setValueAtTime(0.3,audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+0.35); o.connect(g); g.connect(audioCtx.destination);
+    o.start(); o.stop(audioCtx.currentTime+0.35);
+}
+
+// ========== 弹窗 ==========
+function openModal() { playHeartbeat(); document.getElementById('key-modal').classList.add('show'); }
+function closeModal() { playHeartbeat(); document.getElementById('key-modal').classList.remove('show'); }
+
+// ========== 游戏核心 ==========
+const SURNAME_DATA="赵钱孙李周吴郑王冯陈褚卫蒋沈韩杨朱秦尤许何吕施张孔曹严华金魏陶姜戚谢邹喻柏水窦章云苏潘葛奚范彭郎鲁韦昌马苗凤花方俞任袁柳酆鲍史唐费廉岑薛雷贺倪汤滕殷罗毕郝邬安常乐于时傅皮卞齐康伍余元卜顾孟平黄和穆萧尹姚邵湛汪祁毛禹狄米贝明臧计伏成戴谈宋茅庞熊纪舒屈项祝董梁杜阮蓝闵席季麻强贾路娄危江童颜郭梅盛林刁钟徐邱骆高夏蔡田樊胡凌霍虞万支柯昝管卢莫经房裘缪干解应宗丁宣贲邓郁单杭洪包诸左石崔吉钮龚程嵇邢滑裴陆荣翁荀羊於惠甄曲家封芮羿储靳汲邴糜松井段富巫乌焦巴弓牧隗山谷车侯宓蓬全郗班仰秋仲伊宫宁仇栾暴甘钭厉戎祖武符刘景詹束龙叶幸司韶郜黎蓟薄印宿白怀蒲台丛鄂索咸籍赖卓蔺屠蒙池乔阴鬱胥能苍双闻莘党翟谭贡劳逄姬申扶堵冉宰郦雍却璩桑桂濮牛寿通边扈燕冀郏浦尚农温别庄晏柴瞿阎充慕连茹习宦艾鱼容向古易慎戈廖庾终暨居衡步都耿满弘匡国文寇广禄阙东欧殳沃利蔚越夔隆师巩厍聂晁勾敖融冷訾辛阚那简饶空曾毋沙乜养鞠须丰巢关蒯相查后荆红游竺权逯盖益桓公万俟司马上官欧阳夏侯诸葛闻人东方赫连皇甫尉迟公羊澹台公冶宗政濮阳淳于单于太叔申屠公孙仲孙轩辕令狐钟离宇文长孙慕容鲜于闾丘司徒司空亓官司寇仉督子车颛孙端木巫马公西漆雕乐正壤驷公良拓跋夹谷宰父谷梁晋楚闫法汝鄢涂钦段干百里东郭南门呼延归海羊舌微生岳帅缑亢况郈有琴梁丘左丘东门西门商牟佘佴伯赏南宫墨哈谯笪年爱阳佟".split('');
+const STAR_NAMES=['叠加态','纠缠态','隧穿态','退相干','测量基','坍缩中','本征态'];
+let currentCard=0,accumulatedValue=0,totalCards=7,currentDeck=1,history=[];
+
+function init(){
+    createStars(); renderProgressDots(); setupAntiTheft(); initMusic();
+}
+function renderProgressDots(){
+    const c=document.getElementById('progress-dots'); c.innerHTML='';
+    for(let i=0;i<totalCards;i++){ const d=document.createElement('div'); d.className="progress-dot empty"; d.id="dot-"+i; c.appendChild(d); }
+}
+function updateDots(){
+    for(let i=0;i<totalCards;i++){
+        const d=document.getElementById("dot-"+i);
+        if(i<currentCard) d.className="progress-dot done";
+        else if(i===currentCard) d.className="progress-dot current";
+        else d.className="progress-dot empty";
+    }
+}
+function startGame(){
+    playHeartbeat();
+    // 万能卡密永久解锁的设备直接放行
+    if (isMasterUnlocked()) {
+        window.userType = 'master';
+    }
+    if (!canPlay()) {
+        const go = confirm('🔒 本小时免费次数已用完（每小时3次）\n\n✨ 开通月卡享无限次数！\n\n点击"确定"联系作者');
+        if (go) openModal();
+        return;
+    }
+    currentCard=0; accumulatedValue=0; currentDeck=1; history=[]; updateBackButton();
+    document.getElementById('intro-screen').classList.add('hidden');
+    document.getElementById('result-screen').classList.add('hidden');
+    document.getElementById('game-screen').classList.remove('hidden');
+    updatePhaseIndicator(); renderCard();
+}
+function updatePhaseIndicator(){
+    document.getElementById('phase-indicator').textContent = currentDeck===1 ? "【第一重观测 · 常见姓氏】" : "【第二重观测 · 罕见姓氏】";
+}
+function updateBackButton(){
+    const b=document.getElementById('back-btn');
+    if(currentCard>0) b.classList.remove('opacity-0','pointer-events-none');
+    else b.classList.add('opacity-0','pointer-events-none');
+}
+function renderCard(){
+    updateDots();
+    document.getElementById('card-name-display').textContent=STAR_NAMES[currentCard];
+    document.getElementById('game-content').innerHTML='';
+    renderSurnameCard(document.getElementById('game-content'));
+}
+function renderSurnameCard(container){
+    const grid=document.createElement('div'); grid.className='grid grid-cols-8 gap-1.5';
+    const surnames=[], offset=(currentDeck-1)*128;
+    for(let i=0;i<128;i++){ if((i&(1<<currentCard))!==0) surnames.push(SURNAME_DATA[i+offset]); }
+    for(let i=0;i<64;i++){
+        const el=document.createElement('div');
+        el.className="surname-cell aspect-square flex items-center justify-center rounded-lg font-display font-bold";
+        if(i<surnames.length){ el.className+=" cell-glow text-base md:text-lg text-gold/90"; el.textContent=surnames[i]; }
+        else el.style.opacity='0';
+        grid.appendChild(el);
+    }
+    container.appendChild(grid);
+    grid.querySelectorAll('.surname-cell').forEach((c,i)=>setTimeout(()=>c.classList.add('revealed'),i*30));
+}
+function answer(hasIt){
+    playHeartbeat();
+    history.push(hasIt);
+    if(hasIt) accumulatedValue+=(1<<currentCard);
+    currentCard++;
+    if(currentCard>=totalCards){
+        if(currentDeck===1 && accumulatedValue===0){
+            currentDeck=2; currentCard=0; history=[]; updatePhaseIndicator(); renderCard();
+        } else {
+            if (window.userType === 'waiwang') incrementPlayCount();
+            showResult();
+        }
+    } else { updateBackButton(); renderCard(); }
+}
+function goBack(){
+    playHeartbeat();
+    if(currentCard<=0) return;
+    currentCard--;
+    const l=history.pop();
+    if(l) accumulatedValue-=(1<<currentCard);
+    updateBackButton(); renderCard();
+}
+function showResult(){
+    document.getElementById('game-screen').classList.add('hidden');
+    document.getElementById('result-screen').classList.remove('hidden');
+    document.getElementById('final-answer').classList.add('hidden');
+    document.getElementById('key-input-area').classList.add('hidden');
+    document.getElementById('error-msg').classList.add('hidden');
+    document.getElementById('extra-text').innerHTML='';
+    for(let i=1;i<=6;i++) document.getElementById('r-text-'+i).classList.remove('show');
+    [0,1000,2500,4000,5500,7000].forEach((d,i)=>setTimeout(()=>document.getElementById('r-text-'+(i+1)).classList.add('show'),d));
+    setTimeout(()=>{
+        const area=document.getElementById('key-input-area');
+        area.classList.remove('hidden'); area.classList.add('show');
+        document.getElementById('display-key').textContent =
+            (window.userType === 'yueka' || window.userType === 'master') ? getMonthKey() : getHourKey();
+    }, 9000);
+}
+function unlock(){
+    playHeartbeat();
+    const k = document.getElementById('card-key-input').value.trim();
+
+    // 万能卡密检测
+    if (k === MASTER_KEY) {
+        setMasterUnlocked();
+        window.userType = 'master';
+        playSuccessHeart();
+        if (navigator.vibrate) navigator.vibrate(200);
+        document.getElementById('key-input-area').classList.add('hidden');
+        document.getElementById('ritual-container').classList.add('hidden');
+        showFinalAnswer();
+        return;
+    }
+
+    let validKey;
+    if (window.userType === 'yueka' || isMasterUnlocked()) {
+        validKey = getMonthKey();
+    } else {
+        validKey = getHourKey();
+    }
+
+    if (k === validKey || (window.userType === 'yueka' && k.startsWith(getCurrentMonthWord() + '-' + getCurrentYearMonth() + '-'))) {
+        // 月卡用户设备绑定逻辑
+        if (window.userType === 'yueka' && k !== validKey) {
+            // 带后缀的月卡卡密
+            if (isDeviceBound(k)) {
+                playSuccessHeart();
+                if (navigator.vibrate) navigator.vibrate(200);
+                showFinalAnswer();
+            } else if (getBoundCount(k) < 2) {
+                bindDevice(k);
+                playSuccessHeart();
+                if (navigator.vibrate) navigator.vibrate(200);
+                showFinalAnswer();
+            } else {
+                playErrorHeart();
+                document.getElementById('error-msg').classList.remove('hidden');
+                document.getElementById('error-msg').textContent = '此卡密已绑定2台设备，请联系作者获取新卡密';
+                return;
+            }
+        } else {
+            playSuccessHeart();
+            if (navigator.vibrate) navigator.vibrate(200);
+            showFinalAnswer();
+        }
+    } else {
+        playErrorHeart();
+        document.getElementById('error-msg').classList.remove('hidden');
+        document.getElementById('error-msg').textContent = '口令不对或已过期，请刷新页面获取最新口令';
+    }
+}
+
+function showFinalAnswer() {
+    document.getElementById('key-input-area').classList.add('hidden');
+    document.getElementById('ritual-container').classList.add('hidden');
+    document.getElementById('final-answer').classList.remove('hidden');
+    const r = document.getElementById('result-value');
+    const extra = document.getElementById('extra-text');
+    if (accumulatedValue === 0) {
+        r.textContent = "我就不选看他怎么猜？";
+        r.className = "font-display text-2xl font-bold text-gold mb-2 glow-text";
+        extra.innerHTML = "当你看见这句话的时候，你就是一个犟种啊，<br>我他喵的开头就设置了自己看！<br>（来自破局者的预判）！";
+    } else {
+        let f = accumulatedValue;
+        if (currentDeck === 2) f += 128;
+        r.textContent = SURNAME_DATA[f];
+        r.className = "font-display text-8xl font-bold text-gold mb-6 glow-text";
+    }
+}
+function restart(){
+    playHeartbeat();
+    document.getElementById('result-screen').classList.add('hidden');
+    document.getElementById('intro-screen').classList.remove('hidden');
+    document.getElementById('ritual-container').classList.remove('hidden');
+}
+function createStars(){
+    const c=document.getElementById('stars-container');
+    for(let i=0;i<100;i++){
+        const s=document.createElement('div'); s.className='star';
+        s.style.left=Math.random()*100+'%'; s.style.top=Math.random()*100+'%';
+        const sz=Math.random()*2.5+0.8; s.style.width=sz+'px'; s.style.height=sz+'px';
+        s.style.setProperty('--duration',(Math.random()*4+2)+'s');
+        s.style.boxShadow='0 0 6px rgba(255,255,255,0.7)'; c.appendChild(s);
+    }
+}
+function copyAndFillKey(){
+    const key = (window.userType === 'yueka' || isMasterUnlocked()) ? getMonthKey() : getHourKey();
+    navigator.clipboard.writeText(key).then(()=>{
+        document.getElementById('card-key-input').value=key; playHeartbeat();
+        const b=document.querySelector('.copy-key-btn'); b.innerHTML='<i class="fas fa-check mr-1"></i>已复制';
+        setTimeout(()=>b.innerHTML='<i class="fas fa-copy mr-1"></i>复制',1500);
+    }).catch(()=>{ document.getElementById('card-key-input').value=key; document.getElementById('card-key-input').select(); document.execCommand('copy'); playHeartbeat(); });
+}
+function setupAntiTheft(){
+    document.addEventListener('contextmenu',e=>e.preventDefault());
+    document.addEventListener('keydown',e=>{ if(e.keyCode===123||e.keyCode===18||e.keyCode===83||(e.ctrlKey&&e.shiftKey&&e.keyCode===73)||(e.ctrlKey&&e.keyCode==85)) e.preventDefault(); });
+    document.addEventListener('selectstart',e=>e.preventDefault());
+}
+init();
+</script>
+</body>
+</html>
